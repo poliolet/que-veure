@@ -1,0 +1,22 @@
+[Unit]
+Description=Private watchlist application
+After=network.target
+
+[Service]
+Type=simple
+User=watchlist
+Group=watchlist
+WorkingDirectory=/opt/que-veure
+EnvironmentFile=/etc/que-veure/environment
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/usr/bin/python3 -m app serve --data-dir /var/lib/que-veure --host 127.0.0.1 --port 8080
+Restart=on-failure
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/que-veure
+
+[Install]
+WantedBy=multi-user.target

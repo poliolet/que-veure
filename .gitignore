@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+!.env.example
+runtime-data/
+data/
+private/
+*.log
+*.sqlite*
+*.db
+catalog.md
+catalog.json
+*-backup.json
+coverage/
+.DS_Store
